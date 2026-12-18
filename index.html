@@ -54,10 +54,10 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}summary{color:var(--ink)
 <div class="seg" id="seg"></div><div class="det" id="det" aria-live="polite"></div>
 <svg id="ch" role="group" aria-labelledby="ct"></svg><p class="note" id="cn"></p></section>
 <section class="box g" id="camp" hidden><h2>Mês a mês por campanha</h2><p class="s">Toque num mês para abrir as campanhas.</p>
-<div class="gr hd"><span>Mês</span><span>Investimento</span><span>Retorno</span><span>CAC</span></div><div id="acc"></div></section>
-<section class="box g" id="camp2" hidden><h2>Acumulado de 2026 por campanha</h2><div class="gr hd"><span>Nome</span><span>Investimento</span><span>Retorno</span><span>CAC</span></div><div id="ac2"></div>
+<div class="gr hd"><span>Mês</span><span>Investimento</span><span>Pré-Aprovado</span><span>CAC</span></div><div id="acc"></div></section>
+<section class="box g" id="camp2" hidden><h2>Acumulado de 2026 por campanha</h2><div class="gr hd"><span>Nome</span><span>Investimento</span><span>Pré-Aprovado</span><span>CAC</span></div><div id="ac2"></div>
 <details><summary>Como os números foram calculados</summary>
-<p>Retorno = valor pré-aprovado gerado pela campanha, em R$. CAC = investimento da campanha ÷ retorno. Um traço indica mês sem retorno.</p>
+<p>Pré-Aprovado = valor pré-aprovado gerado pela campanha, em R$. CAC = investimento da campanha ÷ Pré-Aprovado. Um traço indica que não houve valor pré-aprovado.</p>
 <p>O investimento aqui é só mídia, sem o custo de agência. Por isso, o CAC desta aba é menor que o das abas por ano.</p>
 <p>Entram as campanhas de cadastro marcadas em verde em cada mês. Ficam de fora Capacitação GPT, Engajamento Instagram e os meses sem marcação verde.</p>
 <p>Alguns valores aparecem repetidos na planilha em mais de uma linha ou mês, sem entrar nos totais mensais dela. Essas repetições não foram somadas.</p></details></section>
@@ -85,7 +85,7 @@ const C=[[1, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 2441.68, 155
 const ag=a=>{const t=sum(a,'t'),p=sum(a,'p');return{t,p,c:p?t/p:null}};
 const CM=ML.map((n,i)=>{const a=C.filter(x=>x.m==i+1),me=a.filter(x=>x.ch=='m'),go=a.filter(x=>x.ch=='g');return{...ag(a),a,me:ag(me),go:ag(go),m:i+1,y:2026,l:M[i]+(i==11?'*':''),n:n+' de 2026'}});
 const closed=a=>a;
-const VC=[['p','Retorno'],['t','Investimento'],['c','CAC']];
+const VC=[['p','Pré-Aprovado'],['t','Investimento'],['c','CAC']];
 const V=[['p','Pré-aprovado'],['t','Investimento total'],['md','Investimento em mídia'],['c','CAC']];
 let tab='2026',view='p',sel=0;
 const per=a=>a.length==12?'janeiro a dezembro':ML[a[0].m-1]+' a '+ML[a.at(-1).m-1];
@@ -104,7 +104,7 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(b=>{if(b.dataset.t==tab)$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60});
  if(camp){tabsOn();const a=ag(C),me=ag(C.filter(x=>x.ch=='m')),go=ag(C.filter(x=>x.ch=='g')),two=f=>`Meta Ads <b>${f(me)}</b><br>Google Ads <b>${f(go)}</b>`;
   $('lead').innerHTML=`De janeiro a 18 de dezembro de 2026, as campanhas de cadastro trouxeram <b>${R0(a.p)}</b> em pré-aprovados com <b>${R(a.t)}</b> em mídia. O CAC ficou em <b>${P(a.c)}</b>.`;
-  $('cards').innerHTML=[['Retorno (pré-aprovado)',R0(a.p),two(x=>R0(x.p))],['Investimento em mídia',R(a.t),two(x=>R(x.t))],['CAC das campanhas',P(a.c),two(x=>P(x.c))]].map(c=>`<div class="box"><p class="k">${c[0]}</p><div class="v">${c[1]}</div><p class="s">${c[2]}</p></div>`).join('');
+  $('cards').innerHTML=[['Pré-Aprovado',R0(a.p),two(x=>R0(x.p))],['Investimento em mídia',R(a.t),two(x=>R(x.t))],['CAC das campanhas',P(a.c),two(x=>P(x.c))]].map(c=>`<div class="box"><p class="k">${c[0]}</p><div class="v">${c[1]}</div><p class="s">${c[2]}</p></div>`).join('');
   sel=CM.length-1;draw();return}
  const hist=tab=='historico',r=rows(),src=hist?D:r,a=agg(src),cl=closed(src),n=cl.length,ac=agg(cl),pf=n<src.length?' por mês fechado':' por mês',w=hist?'ano':'mês';
  tabsOn();
@@ -127,7 +127,7 @@ function detail(){
 function draw(){
  const r=rows(),hist=tab=='historico',camp=tab=='campanhas',s=$('ch'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));
- $('ct').textContent=({p:'Valor pré-aprovado',t:'Investimento total',md:'Investimento em mídia',c:'CAC pré-aprovado'})[view]+(hist?' por ano':' por mês');if(camp)$('ct').textContent=({p:'Retorno',t:'Investimento',c:'CAC'})[view]+' das campanhas por mês';
+ $('ct').textContent=({p:'Valor pré-aprovado',t:'Investimento total',md:'Investimento em mídia',c:'CAC pré-aprovado'})[view]+(hist?' por ano':' por mês');if(camp)$('ct').textContent=({p:'Pré-Aprovado',t:'Investimento',c:'CAC'})[view]+' das campanhas por mês';
  const mx=Math.max(...r.map(x=>x[view]||0)),raw=mx*1.05/4,e=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(q=>q*e).find(q=>q>=raw),N=Math.ceil(mx*1.02/st),top=N*st;
  const f=v=>view=='c'?nf(v*100,st*100<.1?2:st*100<1?1:0)+'%':v&&top>=1e6?nf(v/1e6,st%1e6?1:0)+' mi':v?nf(v/1000,st<1000||st%1000?1:0)+' mil':'0';
  const L=56,T=26,B=28,h=Hh-T-B,bw=(W-L)/r.length,y=v=>T+h-v/top*h,b=Math.min(bw*.74,90);let o='';
