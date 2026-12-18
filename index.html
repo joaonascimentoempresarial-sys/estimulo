@@ -1,150 +1,342 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custo de Aquisição — Estímulo e V4</title>
 <meta name="claude:search" content="Dashboard escuro em vermelho e preto com valor pré-aprovado, investimento total, investimento em mídia e CAC pré-aprovado, mês a mês, de maio de 2023 a dezembro de 2026. Tem abas por ano, histórico anual, campanhas de cadastro de Meta Ads e Google Ads em 2026, gráfico de barras interativo e tabela mensal.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#080203;--ink:#fff3f4;--mut:#bfa3a7;--red:#e5142f;--pink:#ff8aa0;--line:#3a141b;--card:#1b080c}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(900px 480px at 100% 0,#33080f,transparent) no-repeat var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1180px;margin:auto;padding:24px 16px 40px}
-h1{margin:0 0 10px;font-size:clamp(27px,6vw,42px);line-height:1.1;font-weight:800;color:#ff3550;text-shadow:0 0 22px #e5142f80;text-wrap:balance}
-h2{margin:0;font-size:18px;line-height:1.3}p{margin:0}b{font-weight:700}
-.eye{color:#ff5a70;font-size:14px;font-weight:600;margin-bottom:4px}.lead{color:var(--mut);max-width:68ch}.lead b{color:var(--ink)}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:44px}
-:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin:22px 0 18px}
-.tabs button{flex:1 0 auto;max-width:160px;padding:0 13px;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
-.tabs [aria-selected=true]{color:var(--ink);border-color:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.box{background:linear-gradient(#220a0f,var(--card));border:1px solid var(--line);border-radius:12px;padding:18px}
-.cards .box{border-left:4px solid var(--red)}
-.cards .box:first-child{background:linear-gradient(135deg,#b80f25,#6d0817);border-color:#e5142f}.cards .box:first-child :is(.k,.s,.s b){color:#fff}
-.k{color:var(--mut);font-size:14px;font-weight:600}.v{font-size:clamp(24px,2.5vw,30px);font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
-.s{color:var(--mut);font-size:14px}.s b{color:var(--pink)}
-.box.g{margin-top:14px}.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gr{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 76px;gap:0 8px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.gr>:first-child{text-align:left}
-.hd{color:var(--mut);font-size:14px;font-weight:600;padding:10px 0 8px;border-bottom:1px solid var(--line)}
-#acc details{margin:0;border-bottom:1px solid #2b1015;font-size:15px;color:var(--ink)}#acc summary{list-style:none;padding:12px 0;min-height:46px}#acc summary::-webkit-details-marker{display:none}
-#acc summary>:first-child::before{content:"";display:inline-block;width:7px;height:7px;border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 10px 2px 2px}#acc [open] summary>:first-child::before{transform:rotate(45deg)}
-#acc [open]{background:#ffffff08;margin:0 -8px;padding:0 8px 10px;border-radius:8px}
-.cp{font-size:14px;padding:9px 0;border-top:1px solid #2b1015}.cp.ch{font-weight:700;border-top:2px solid var(--red);margin-top:6px}.cp.ch.gg{border-color:var(--pink)}.cp>:first-child{overflow-wrap:anywhere}.cp:not(.ch)>:first-child{color:#e3cfd2}.tot{font-weight:700;padding:12px 0}
-.seg{display:inline-flex;margin:12px 0;border:1px solid var(--line);border-radius:30px;background:#0b0304;padding:3px;max-width:100%}
-.seg button{padding:0 16px;border-radius:30px;font-size:14px;font-weight:600;color:var(--mut)}
-.seg [aria-pressed=true]{background:var(--red);color:#fff}
-.det{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:var(--mut);min-height:46px;align-content:flex-start}.det b{color:var(--ink)}.det i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-svg{display:block;width:100%;height:300px;margin-top:6px}svg text{fill:var(--mut);font:13px Inter,sans-serif}
-.b{cursor:pointer}.b .h{fill:transparent}.b.on .h{fill:#ffffff12}.b:focus{outline:none}.b:focus-visible .h{stroke:var(--pink)}
-.scroll{overflow-x:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
-th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #2b1015;white-space:nowrap}th{color:var(--mut);font-size:14px;font-weight:600}
-th:first-child,td:first-child{text-align:left}thead th{vertical-align:bottom}th.inv{text-align:center;color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:5px}thead th.l{text-align:right}tfoot td{font-weight:700;border:0;color:var(--ink)}
-.note{font-size:14px;color:var(--mut);margin-top:12px}summary{cursor:pointer;font-weight:600;padding:10px 0}
-details{margin-top:14px;font-size:14px;color:var(--mut)}summary{color:var(--ink)}details p{max-width:75ch;margin-bottom:8px}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.v{font-size:28px}.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c3 .v{font-size:24px}}
-@media(max-width:640px){.cards .box:first-child .v{font-size:36px}.cards,.cards.c3{grid-template-columns:1fr;gap:10px}.c3 .v{font-size:28px}.gr{grid-template-columns:minmax(0,1fr) 88px 102px 46px;gap:0 3px}.tot{font-size:13px}#seg:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}.hd,#acc details{font-size:13px}.cp{font-size:13px}.cp>:first-child{grid-column:1/-1;padding-bottom:3px}.cp>:nth-child(2){grid-column:2}.box{padding:15px}.tabs button{padding:0 11px}.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:24px}.seg button{padding:0 4px;line-height:1.2}table{font-size:13px}th{font-size:13px}th,td{padding:10px 3px}svg{height:260px}}
-@media(max-width:400px){th,td{padding:10px 2px}.box.g{padding:15px 11px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<header><p class="eye">Estímulo e V4</p><h1>Custo de Aquisição</h1><p class="lead" id="lead"></p></header>
-<div class="tabs" role="tablist" aria-label="Período" id="tabs"></div>
-<div id="panel" role="tabpanel">
-<section class="cards" id="cards"></section>
-<section class="box g"><h2 id="ct"></h2>
-<div class="seg" id="seg"></div><div class="det" id="det" aria-live="polite"></div>
-<svg id="ch" role="group" aria-labelledby="ct"></svg><p class="note" id="cn"></p></section>
-<section class="box g" id="camp" hidden><h2>Mês a mês por campanha</h2><p class="s">Toque num mês para abrir as campanhas.</p>
-<div class="gr hd"><span>Mês</span><span>Investimento</span><span>Pré-Aprovado</span><span>CAC</span></div><div id="acc"></div></section>
-<section class="box g" id="camp2" hidden><h2>Acumulado de 2026 por campanha</h2><div class="gr hd"><span>Nome</span><span>Investimento</span><span>Pré-Aprovado</span><span>CAC</span></div><div id="ac2"></div>
-<details><summary>Como os números foram calculados</summary>
-<p>Pré-Aprovado = valor pré-aprovado gerado pela campanha, em R$. CAC = investimento da campanha ÷ Pré-Aprovado. Um traço indica que não houve valor pré-aprovado.</p>
-<p>O investimento aqui é só mídia, sem o custo de agência. Por isso, o CAC desta aba é menor que o das abas por ano.</p>
-<p>Entram as campanhas de cadastro marcadas em verde em cada mês. Ficam de fora Capacitação GPT, Engajamento Instagram e os meses sem marcação verde.</p>
-<p>Alguns valores aparecem repetidos na planilha em mais de uma linha ou mês, sem entrar nos totais mensais dela. Essas repetições não foram somadas.</p></details></section>
-<section class="box g" id="tsec"><h2 id="tt"></h2><div class="scroll"><table id="tb"></table></div>
-<p class="note">Pré-aprovado e investimento em R$, sem centavos.</p>
-<details><summary>Como os números foram calculados</summary>
-<p>Investimento em mídia = Google Ads + Meta Ads + Bing Ads.</p>
-<p>Investimento total = mídia + agência. A planilha só registra custo de agência a partir de outubro de 2024; antes disso, total e mídia são iguais.</p>
-<p>CAC pré-aprovado = investimento total ÷ valor pré-aprovado, em %. Um CAC de 0,40% significa R$ 0,40 investidos para cada R$ 100 pré-aprovados. Nos períodos somados, é a soma do investimento dividida pela soma do valor pré-aprovado, e não a média dos meses.</p>
-<p>Junho de 2023 não teve valor pré-aprovado, por isso aparece sem CAC. O investimento do mês entra no CAC do ano.</p></details></section>
-</div>
-<p class="note">Fonte: planilha Custo de Aquisição, abas Visão Geral e CAC Mensal, versão de 18/12/2026. * Dezembro de 2026 parcial.</p>
-</main><script>{
-const D=[[2023, 5, 1965.11, 1965.11, 385771.0], [2023, 6, 2511.43, 2511.43, 0], [2023, 7, 3162.56, 3162.56, 98597.0], [2023, 8, 2623.94, 2623.94, 31440.0], [2023, 9, 3395.56, 3395.56, 105000.0], [2023, 10, 3596.26, 3596.26, 27200.0], [2023, 11, 5289.08, 5289.08, 767238.0], [2023, 12, 4521.8, 4521.8, 576467.0], [2024, 1, 5529.0, 5529, 425000.0], [2024, 2, 8047.89, 8047.89, 1031208.0], [2024, 3, 4923.31, 4923.31, 1670552.0], [2024, 4, 7635.03, 7635.03, 716810.0], [2024, 5, 7923.14, 7923.14, 844627.0], [2024, 6, 3779.39, 3779.39, 694527.0], [2024, 7, 2740.23, 2740.23, 663700.0], [2024, 8, 5430.87, 5430.87, 1055004.0], [2024, 9, 6275.72, 6275.72, 1541327.0], [2024, 10, 7359.93, 10388.93, 1525031.0], [2024, 11, 8500.77, 11529.77, 884408.0], [2024, 12, 9019.23, 12048.23, 630678.0], [2025, 1, 14972.08, 18001.08, 2040436.0], [2025, 2, 16076.77, 19105.77, 1326089.0], [2025, 3, 15114.72, 18143.72, 2864741.0], [2025, 4, 14503.1, 17532.1, 2521042.0], [2025, 5, 14703.68, 17732.68, 3515048.0], [2025, 6, 18507.57, 21536.57, 12524338.0], [2025, 7, 17064.18, 20093.18, 6345334.0], [2025, 8, 16782.6, 19811.6, 6368081.0], [2025, 9, 14991.86, 18020.86, 3745095.0], [2025, 10, 24893.37, 29872.04, 4853367.0], [2025, 11, 23355.82, 28026.82, 6440368.0], [2025, 12, 18018.01, 21621.61, 8336809.0], [2026, 1, 6503.93, 9532.93, 6282114.0], [2026, 2, 3431.0, 6460, 778448.0], [2026, 3, 4533.38, 7562.38, 208874.0], [2026, 4, 4488.23, 7517.23, 1188549.0], [2026, 5, 5359.67, 8388.67, 994452.0], [2026, 6, 9860.67, 12889.67, 1295045.0], [2026, 7, 9457.07, 12486.07, 1449589.0], [2026, 8, 9961.44, 12990.44, 1620700.0], [2026, 9, 18535.85, 21564.85, 5764473.0], [2026, 10, 27836.71, 30865.71, 6879553.0], [2026, 11, 25249.06, 28278.06, 9988794.0], [2026, 12, 2654.78, 5683.78, 2176257.0]].map(([y,m,md,t,p])=>({y,m,md,t,p}));
-const M='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' '),ML='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
-const $=i=>document.getElementById(i);
-const nf=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const R0=v=>'R$\u00a0'+nf(v,0),R=v=>'R$\u00a0'+nf(v,2),P=v=>v==null?'–':nf(v*100,2)+'%';
-const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
-const agg=a=>{const o={md:sum(a,'md'),t:sum(a,'t'),p:sum(a,'p')};o.c=o.p?o.t/o.p:null;return o};
-D.forEach(d=>{d.c=d.p?d.t/d.p:null;d.l=M[d.m-1]+(d.y==2026&&d.m==12?'*':'');d.n=ML[d.m-1]+' de '+d.y});
-const Y=[2026,2025,2024,2023],ys=y=>D.filter(d=>d.y==y);
-const H=Y.slice().reverse().map(y=>({...agg(ys(y)),l:y+(y==2026?'*':''),n:''+y,k:ys(y).length}));
-const C=[[1, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 2441.68, 1551900.0], [1, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 296.85, 176000.0], [1, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 482.26, 774618.0], [1, "m", "[V4][CADASTROS][LEADS FRIOS][TOP ESTADOS]", 966.31, 903247.0], [1, "g", "Search - Emprestimo e Credito [Exata] [BR]", 355.66, 138428.0], [1, "g", "Search - Institucional [Exata] [BR]", 885.32, 1613597.0], [1, "g", "[PMAX] [BNDES] [BR]", 588.95, 298433.0], [1, "g", "[PMAX] [PRONAMPE] [BR]", 486.89, 825900.0], [2, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 1309.07, 389093.0], [2, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 62.67, 0.0], [2, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 587.26, 15000.0], [2, "m", "[V4][CADASTROS][LEADS FRIOS][TOP ESTADOS]", 307.14, 107255.0], [2, "g", "Search - Emprestimo e Credito [Exata] [BR]", 123.79, 0.0], [2, "g", "Search - Institucional [Exata] [BR]", 479.97, 227900.0], [2, "g", "[PMAX] [BNDES] [BR]", 201.34, 0.0], [2, "g", "[PMAX] [PRONAMPE] [BR]", 359.76, 39200.0], [3, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 1199.46, 0.0], [3, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 1096.16, 105000.0], [3, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 626.68, 0.0], [3, "g", "Search - Institucional [Exata] [BR]", 1226.1, 58000.0], [3, "g", "[PMAX] [BNDES] [BR]", 320.95, 45874.0], [3, "g", "[PMAX] [PRONAMPE] [BR]", 64.03, 0.0], [4, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 1187.3, 40000.0], [4, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 907.36, 88000.0], [4, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 621.05, 312299.0], [4, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 19.51, 0.0], [4, "g", "Search - Institucional [Exata] [BR]", 1057.39, 380250.0], [4, "g", "[PMAX] [BNDES] [BR]", 695.62, 368000.0], [5, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 465.99, 20000.0], [5, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 572.05, 30000.0], [5, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 617.76, 195000.0], [5, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 1121.64, 303923.0], [5, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 388.09, 201900.0], [5, "g", "Search - Institucional [Exata] [BR]", 1133.93, 85229.0], [5, "g", "[PMAX] [BNDES] [BR]", 1060.21, 158400.0], [6, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 318.05, 10000.0], [6, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 460.31, 40000.0], [6, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 716.6, 414592.0], [6, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 934.31, 100000.0], [6, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 1034.29, 135000.0], [6, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 964.01, 262537.0], [6, "g", "Search - Institucional [Exata] [BR]", 1199.99, 90000.0], [6, "g", "[PMAX] [BNDES] [BR]", 1440.78, 162916.0], [6, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1333.27, 80000.0], [6, "g", "[V4] [SEARCH] [CREDITO QUALIFICADO]", 1451.08, 0.0], [7, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 384.42, 0.0], [7, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 963.32, 201764.0], [7, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 658.85, 10000.0], [7, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 735.83, 80004.0], [7, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 1400.95, 377734.0], [7, "g", "Search - Institucional [Exata] [BR]", 1254.76, 385866.0], [7, "g", "[PMAX] [BNDES] [BR]", 1228.81, 171821.0], [7, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1993.11, 222400.0], [7, "g", "[V4] [SEARCH] [CREDITO QUALIFICADO]", 698.37, 0.0], [8, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 445.51, 48000.0], [8, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 1217.41, 203400.0], [8, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 1066.4, 229800.0], [8, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 1432.88, 475000.0], [8, "g", "Search - Institucional [Exata] [BR]", 1255.7, 330000.0], [8, "g", "[PMAX] [BNDES] [BR]", 1257.09, 68000.0], [8, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 2554.44, 266500.0], [9, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 309.39, 0.0], [9, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3097.19, 1035607.0], [9, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 3135.59, 988728.0], [9, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 3477.76, 1224306.0], [9, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 1127.48, 970096.0], [9, "g", "Search - Institucional [Exata] [BR]", 2176.96, 637553.0], [9, "g", "[PMAX] [BNDES] [BR]", 1478.81, 370234.0], [9, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 2623.06, 369300.0], [9, "g", "[V4] [PMAX] [RS]", 938.55, 168648.0], [10, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 683.92, 0.0], [10, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3441.79, 390541.0], [10, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 4405.44, 198200.0], [10, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 5583.83, 1463545.0], [10, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 4529.33, 3050244.0], [10, "g", "Search - Institucional [Exata] [BR]", 2867.33, 1045877.0], [10, "g", "[PMAX] [BNDES] [BR]", 1678.02, 182000.0], [10, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 3080.33, 296768.0], [10, "g", "[V4] [PMAX] [RS]", 1566.72, 252378.0], [11, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 289.94, 0.0], [11, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3049.86, 350400.0], [11, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 2285.2, 206500.0], [11, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 4509.56, 1466992.0], [11, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 7790.46, 5741446.0], [11, "m", "[V4] [CADASTROS] [TUPANCIRETÃ]", 190.54, 268000.0], [11, "g", "Search - Institucional [Exata] [BR]", 2796.54, 829114.0], [11, "g", "[PMAX] [BNDES] [BR]", 809.43, 101000.0], [11, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1708.84, 336229.0], [11, "g", "[V4] [PMAX] [RS]", 1818.69, 689114.0], [12, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 63.94, 0.0], [12, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 38.82, 30000.0], [12, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 812.55, 1106100.0], [12, "m", "[V4] [CADASTROS] [TUPANCIRETÃ]", 878.93, 339000.0], [12, "g", "Search - Institucional [Exata] [BR]", 240.89, 358357.0], [12, "g", "[V4] [PMAX] [RS]", 270.64, 270600.0]].map(([m,ch,n,t,p])=>({m,ch,n,t,p}));
-const ag=a=>{const t=sum(a,'t'),p=sum(a,'p');return{t,p,c:p?t/p:null}};
-const CM=ML.map((n,i)=>{const a=C.filter(x=>x.m==i+1),me=a.filter(x=>x.ch=='m'),go=a.filter(x=>x.ch=='g');return{...ag(a),a,me:ag(me),go:ag(go),m:i+1,y:2026,l:M[i]+(i==11?'*':''),n:n+' de 2026'}});
-const closed=a=>a;
-const VC=[['p','Pré-Aprovado'],['t','Investimento'],['c','CAC']];
-const V=[['p','Pré-aprovado'],['t','Investimento total'],['md','Investimento em mídia'],['c','CAC']];
-let tab='2026',view='p',sel=0;
-const per=a=>a.length==12?'janeiro a dezembro':ML[a[0].m-1]+' a '+ML[a.at(-1).m-1];
-const rows=()=>tab=='campanhas'?CM:tab=='historico'?H:ys(+tab);
-$('tabs').innerHTML=[2026,'campanhas',2025,2024,2023,'historico'].map(y=>`<button role="tab" id="t-${y}" data-t="${y}" aria-controls="panel">${{historico:'Histórico',campanhas:'Campanhas 2026'}[y]||y}</button>`).join('');
-function cmp(k){ if(tab=='historico')return'';const a=closed(ys(+tab)),b=a.map(d=>D.find(e=>e.y==d.y-1&&e.m==d.m));if(b.some(x=>!x))return'';
- const A=agg(a)[k],B=agg(b)[k],x=A/B-1;return `<br>${x<0?'▼':'▲'} <b>${nf(Math.abs(x)*100,1)}%</b> ante ${a.length==12&&tab!='2026'?'':M[a[0].m-1].toLowerCase()+'–'+M[a.at(-1).m-1].toLowerCase()+' de '}${+tab-1} (${k=='c'?P(B):k=='p'?R0(B):R(B)})`}
-const line=(n,x,k='')=>`<div class="gr cp ${k}"><span>${n}</span><span>${R(x.t)}</span><span>${R0(x.p)}</span><span>${P(x.c)}</span></div>`;
-const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const CH=[['m','Meta Ads',''],['g','Google Ads','gg']];
-$('acc').innerHTML=CM.slice().reverse().map((x,i)=>`<details ${i==0?'open':''}><summary class="gr"><b>${x.l}</b><span>${R0(x.t)}</span><span>${R0(x.p)}</span><span>${P(x.c)}</span></summary>${CH.map(([k,n,g])=>{const l=x.a.filter(c=>c.ch==k).sort((a,b)=>b.p-a.p||b.t-a.t);return l.length?line(n,ag(l),'ch '+g)+l.map(c=>line(esc(c.n),ag([c]))).join(''):''}).join('')}</details>`).join('')+(x=>`<div class="gr tot"><span>Total</span><span>${R0(x.t)}</span><span>${R0(x.p)}</span><span>${P(x.c)}</span></div>`)(ag(C));
-$('ac2').innerHTML=CH.map(([k,n,g])=>{const l=C.filter(c=>c.ch==k),N=[...new Set(l.map(c=>c.n))].map(q=>({q,...ag(l.filter(c=>c.n==q))})).sort((a,b)=>b.p-a.p||b.t-a.t);return line(n,ag(l),'ch '+g)+N.map(c=>line(esc(c.q),c)).join('')}).join('');
-function seg(V){if(!V.some(v=>v[0]==view))view='p';$('seg').innerHTML=V.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('')}
-function render(){
- const camp=tab=='campanhas';$('camp').hidden=$('camp2').hidden=!camp;$('tsec').hidden=camp;$('cards').classList.toggle('c3',camp);seg(camp?VC:V);
- document.querySelectorAll('[data-t]').forEach(b=>{if(b.dataset.t==tab)$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60});
- if(camp){tabsOn();const a=ag(C),me=ag(C.filter(x=>x.ch=='m')),go=ag(C.filter(x=>x.ch=='g')),two=f=>`Meta Ads <b>${f(me)}</b><br>Google Ads <b>${f(go)}</b>`;
-  $('lead').innerHTML=`De janeiro a 18 de dezembro de 2026, as campanhas de cadastro trouxeram <b>${R0(a.p)}</b> em pré-aprovados com <b>${R(a.t)}</b> em mídia. O CAC ficou em <b>${P(a.c)}</b>.`;
-  $('cards').innerHTML=[['Pré-Aprovado',R0(a.p),two(x=>R0(x.p))],['Investimento em mídia',R(a.t),two(x=>R(x.t))],['CAC das campanhas',P(a.c),two(x=>P(x.c))]].map(c=>`<div class="box"><p class="k">${c[0]}</p><div class="v">${c[1]}</div><p class="s">${c[2]}</p></div>`).join('');
-  sel=CM.length-1;draw();return}
- const hist=tab=='historico',r=rows(),src=hist?D:r,a=agg(src),cl=closed(src),n=cl.length,ac=agg(cl),pf=n<src.length?' por mês fechado':' por mês',w=hist?'ano':'mês';
- tabsOn();
- $('lead').innerHTML=`De ${hist?'maio de 2023 a 18 de dezembro de 2026':tab=='2026'?'janeiro a 18 de dezembro de 2026':per(r)+' de '+tab}, foram <b>${R0(a.p)}</b> pré-aprovados com <b>${R(a.t)}</b> investidos, sendo <b>${R(a.md)}</b> em mídia. O CAC ficou em <b>${P(a.c)}</b>.`;
- const best=r.filter(x=>x.c!=null).reduce((p,x)=>x.c<p.c?x:p);
- const top=r.reduce((p,x)=>x.p>p.p?x:p);
- $('cards').innerHTML=[['Valor pré-aprovado',R0(a.p),`maior ${w}: <b>${hist?top.n:ML[top.m-1]}</b> (${R0(top.p)})`+cmp('p')],['Investimento total',R(a.t),`média de <b>${R(ac.t/n)}</b>${pf}`+cmp('t')],
- ['Investimento em mídia',R(a.md),`<b>${nf(a.md/a.t*100,1)}%</b> do total, média de <b>${R(ac.md/n)}</b>${pf}`+cmp('md')],
- ['CAC pré-aprovado',P(a.c),`menor ${w}: <b>${hist?best.n:ML[best.m-1]}</b> (${P(best.c)})`+cmp('c')]]
- .map(c=>`<div class="box"><p class="k">${c[0]}${tab=='2026'?', jan–dez*':''}</p><div class="v">${c[1]}</div><p class="s">${c[2]}</p></div>`).join('');
- $('tt').textContent=hist?'Ano a ano':'Mês a mês em '+tab;
- const tr=(l,x)=>`<tr><td>${l}</td><td><b>${nf(x.p,0)}</b></td><td>${nf(x.t,0)}</td><td>${nf(x.md,0)}</td><td>${P(x.c)}</td></tr>`;
- $('tb').innerHTML=`<thead><tr><th scope="col" rowspan="2">${hist?'Ano':'Mês'}</th><th scope="col" rowspan="2">Pré-aprov.</th><th scope="colgroup" colspan="2" class="inv">Investimento</th><th scope="col" rowspan="2">CAC</th></tr><tr><th scope="col" class="l">Total</th><th scope="col">Mídia</th></tr></thead><tbody>${r.map(x=>tr(x.l,x)).join('')}</tbody><tfoot>${tr('Total',a)}</tfoot>`;
- sel=r.length-1;draw()}
-function tabsOn(){document.querySelectorAll('[data-t]').forEach(b=>{const s=b.dataset.t==tab;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});$('panel').setAttribute('aria-labelledby','t-'+tab)}
-function detail(){
- if(tab=='campanhas'){const x=CM[sel],f=view=='c'?q=>P(q.c):view=='t'?q=>R(q.t):q=>R0(q.p);$('det').innerHTML=`<b>${x.n[0].toUpperCase()+x.n.slice(1)}</b><span>${VC.find(v=>v[0]==view)[1]} <b>${f(x)}</b></span><span><i style="background:var(--red)"></i>Meta Ads <b>${f(x.me)}</b></span><span><i style="background:var(--pink)"></i>Google Ads <b>${f(x.go)}</b></span>`}else{const x=rows()[sel],ag=x.t-x.md;
- $('det').innerHTML=`<b>${x.n[0].toUpperCase()+x.n.slice(1)}</b><span>Pré-aprovado <b>${R0(x.p)}</b></span><span>Investimento total <b>${R(x.t)}</b></span><span><i style="background:var(--red)"></i>Investimento em mídia <b>${R(x.md)}</b></span>${ag>.004?`<span><i style="background:var(--pink)"></i>Agência <b>${R(ag)}</b></span>`:''}<span>CAC <b>${P(x.c)}</b></span>`}
- document.querySelectorAll('.b').forEach((g,i)=>g.classList.toggle('on',i==sel))}
-function draw(){
- const r=rows(),hist=tab=='historico',camp=tab=='campanhas',s=$('ch'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
- document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));
- $('ct').textContent=({p:'Valor pré-aprovado',t:'Investimento total',md:'Investimento em mídia',c:'CAC pré-aprovado'})[view]+(hist?' por ano':' por mês');if(camp)$('ct').textContent=({p:'Pré-Aprovado',t:'Investimento',c:'CAC'})[view]+' das campanhas por mês';
- const mx=Math.max(...r.map(x=>x[view]||0)),raw=mx*1.05/4,e=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(q=>q*e).find(q=>q>=raw),N=Math.ceil(mx*1.02/st),top=N*st;
- const f=v=>view=='c'?nf(v*100,st*100<.1?2:st*100<1?1:0)+'%':v&&top>=1e6?nf(v/1e6,st%1e6?1:0)+' mi':v?nf(v/1000,st<1000||st%1000?1:0)+' mil':'0';
- const L=56,T=26,B=28,h=Hh-T-B,bw=(W-L)/r.length,y=v=>T+h-v/top*h,b=Math.min(bw*.74,90);let o='';
- for(let i=0;i<=N;i++)o+=`<line x1="${L}" x2="${W}" y1="${y(i*st)}" y2="${y(i*st)}" stroke="#34151b"/><text x="${L-8}" y="${y(i*st)+4}" text-anchor="end">${f(i*st)}</text>`;
- r.forEach((x,i)=>{const X=L+i*bw,v=x[view]||0,bx=X+(bw-b)/2,st2=camp?view!='c':view=='t',m=!st2?v:camp?x.me[view]:x.md;
-  o+=`<g class="b" data-i="${i}" tabindex="0" role="button" aria-label="${x.n}: ${view=='c'?P(x.c):view=='p'?R0(v):R(v)}"><rect class="h" x="${X}" y="${T}" width="${bw}" height="${h+B}" rx="6"/><rect x="${bx}" y="${y(m)}" width="${b}" height="${m/top*h}" fill="#e5142f"/>`+
-  (st2?`<rect x="${bx}" y="${y(v)}" width="${b}" height="${(v-m)/top*h}" fill="#ff8aa0"/>`:'')+`<text x="${X+bw/2}" y="${Hh-8}" text-anchor="middle">${bw<29?x.l[0]+(x.l.includes('*')?'*':''):x.l}</text></g>`});
- if(!hist){const a=camp?ag(r):agg(r),cl=closed(r),av=view=='c'?a.c:sum(cl,view)/cl.length,fe=cl.length<r.length?' dos meses fechados':'';o+=`<line x1="${L}" x2="${W}" y1="${y(av)}" y2="${y(av)}" stroke="#fff" stroke-opacity=".75" stroke-dasharray="5 4" pointer-events="none"/>`;
-  $('cn').textContent=view=='c'?`Linha tracejada: CAC do período (${P(av)}). Quanto menor, melhor. Toque num mês para ver o detalhe.`:`Linha tracejada: média mensal${fe} (${view=='p'?R0(av):R(av)}). Valores em R$. Toque num mês para ver o detalhe.`}
- else $('cn').textContent='2023 soma de maio a dezembro e 2026 soma de janeiro a 18 de dezembro.'+(view=='c'?' Quanto menor, melhor.':' Valores em R$.')+' Toque num ano para ver o detalhe.';
- s.innerHTML=o;detail()}
-const go=()=>{const x=location.hash.slice(1);tab=[...Y.map(String),'historico','campanhas'].includes(x)?x:'2026';render()};
-const set=t=>{tab=t;try{history.replaceState(null,'','#'+t)}catch{}render()};
-$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)set(b.dataset.t)};
-$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const l=[...document.querySelectorAll('[data-t]')],n=l[(l.findIndex(b=>b.dataset.t==tab)+k+l.length)%l.length];set(n.dataset.t);n.focus()};
-$('seg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){view=b.dataset.v;draw()}};
-const pick=e=>{const g=e.target.closest('.b');if(g&&sel!=+g.dataset.i){sel=+g.dataset.i;detail()}};
-for(const x of['click','pointerover','focusin'])$('ch').addEventListener(x,pick);
-addEventListener('hashchange',go);go();const ro=new ResizeObserver(draw);ro.observe($('ch'));
-}</script></body></html>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0b0406}
+  .vx{--vx-bg:#0b0406;--vx-panel:#150709;--vx-panel2:#1e0a0e;--vx-line:#3d141b;--vx-fg:#f7ebed;--vx-muted:#b8969c;--vx-red:#e3142f;--vx-red2:#ff3b5c;--vx-pink:#ff8aa3;--vx-soft:#ffd6de;--vx-grid:rgba(255,110,130,.10);
+    background:radial-gradient(1100px 480px at 8% -12%,rgba(227,20,47,.26),transparent 62%),radial-gradient(800px 380px at 105% 0%,rgba(255,59,92,.12),transparent 60%),var(--vx-bg);
+    color:var(--vx-fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(16px,3vw,40px);min-height:100vh}
+  .vx-wrap{max-width:1320px;margin:0 auto}
+  .vx-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--vx-red2);margin:0 0 8px;font-weight:600}
+  .vx-title{margin:0;font-size:clamp(26px,4.4vw,44px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#ff2a45;text-shadow:0 0 18px rgba(255,30,60,.55),0 0 2px rgba(255,90,110,.9);line-height:1.1}
+  .vx-lede{max-width:80ch;color:var(--vx-muted);margin:14px 0 0;line-height:1.6;font-size:15px}
+  .vx-lede b{color:var(--vx-fg);font-weight:600;font-variant-numeric:tabular-nums}
+  .vx-tabs{display:flex;gap:4px;margin:26px 0 18px;flex-wrap:wrap;border-bottom:1px solid var(--vx-line)}
+  .vx-tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--vx-muted);padding:10px 16px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-bottom:-1px}
+  .vx-tab:hover{color:var(--vx-fg)}
+  .vx-tab.is-on{color:#fff;border-bottom-color:var(--vx-red);text-shadow:0 0 10px rgba(255,40,70,.6)}
+  .vx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .vx-card{background:linear-gradient(180deg,var(--vx-panel2),var(--vx-panel));border:1px solid var(--vx-line);border-radius:10px;padding:16px 18px;position:relative}
+  .vx-kpi{overflow:hidden}
+  .vx-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--vx-red);box-shadow:0 0 12px var(--vx-red)}
+  .vx-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--vx-muted);margin:0 0 8px;font-weight:600}
+  .vx-big{font-size:clamp(21px,2.4vw,30px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;display:block}
+  .vx-sub{font-size:12px;color:var(--vx-muted);margin:8px 0 0}
+  .vx-sub b{color:var(--vx-pink);font-weight:600;font-variant-numeric:tabular-nums}
+  .vx-panel{margin-top:14px}
+  .vx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .vx-h{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .vx-hsub{margin:4px 0 0;font-size:12px;color:var(--vx-muted)}
+  .vx-seg{display:inline-flex;border:1px solid var(--vx-line);border-radius:999px;padding:3px;background:#0e0507;flex-wrap:wrap}
+  .vx-seg button{appearance:none;border:0;background:transparent;color:var(--vx-muted);font:inherit;font-size:12px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer}
+  .vx-seg button:hover{color:var(--vx-fg)}
+  .vx-seg button.is-on{background:var(--vx-red);color:#fff;box-shadow:0 0 14px rgba(227,20,47,.55)}
+  .vx-chart{position:relative;min-height:300px;width:100%}
+  .vx-chart svg{display:block;overflow:visible}
+  .vx-axis text{fill:var(--vx-muted);font-size:11px;font-family:inherit}
+  .vx-base{stroke:var(--vx-line)}
+  .vx-gridl line{stroke:var(--vx-grid)}
+  .vx-hl{fill:rgba(255,59,92,.08)}
+  .vx-vlab{fill:var(--vx-soft);font-size:10.5px;font-weight:600;font-family:inherit}
+  .vx-avg{stroke:var(--vx-soft);stroke-dasharray:4 4;opacity:.55}
+  .vx-avgl{fill:var(--vx-soft);font-size:11px;opacity:.85;font-family:inherit}
+  .vx-bars{filter:drop-shadow(0 0 6px rgba(227,20,47,.35))}
+  .vx-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--vx-muted);margin:0 0 6px;padding:0;list-style:none}
+  .vx-legend i,.vx-leg i,.vx-tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .vx-note{font-size:11.5px;color:var(--vx-muted);margin:10px 0 0}
+  .vx-tip{position:absolute;left:0;top:0;pointer-events:none;background:#12060a;border:1px solid #5c1c27;border-radius:8px;padding:10px 12px;font-size:12px;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;transition:opacity .12s;min-width:200px;z-index:5}
+  .vx-tip-h{font-weight:700;margin-bottom:6px;color:#fff}
+  .vx-tip-row{display:flex;justify-content:space-between;gap:16px;padding:2px 0;color:var(--vx-muted)}
+  .vx-tip-row b{color:var(--vx-fg);font-variant-numeric:tabular-nums;font-weight:600}
+  .vx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:14px;margin-top:14px;align-items:start}
+  .vx-split>.vx-panel{margin-top:0}
+  @media (max-width:880px){.vx-split{grid-template-columns:minmax(0,1fr)}}
+  .vx-donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:14px}
+  .vx-donut{position:relative;display:flex;justify-content:center;min-height:170px}
+  .vx-dc-v{fill:#fff;font-size:17px;font-weight:700;font-family:inherit}
+  .vx-dc-l{fill:var(--vx-muted);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-family:inherit}
+  .vx-leg{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:var(--vx-muted)}
+  .vx-leg li{display:flex;justify-content:space-between;padding:3px 0}
+  .vx-leg b{color:var(--vx-fg);font-variant-numeric:tabular-nums}
+  .vx-tablewrap{overflow-x:auto}
+  .vx-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .vx-table th,.vx-table td{padding:8px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(255,90,110,.08)}
+  .vx-table thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--vx-muted);font-weight:700;border-bottom:1px solid var(--vx-line)}
+  .vx-table .num{text-align:right}
+  .vx-table tbody tr:hover td{background-color:rgba(255,59,92,.06)}
+  .vx-table tr.is-partial td{color:var(--vx-muted)}
+  .vx-table tfoot th,.vx-table tfoot td{font-weight:700;color:#fff;border-top:1px solid var(--vx-line);border-bottom:0}
+  .vx-foot{margin:24px 0 0;font-size:11.5px;color:var(--vx-muted)}
+  #campanhas .vx-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:760px){#campanhas .vx-kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+  .vx-def{margin-top:14px;font-size:12.5px;color:var(--vx-muted)}
+  .vx-def summary{cursor:pointer;color:var(--vx-fg);font-weight:600}
+  .vx-def ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+  @media print{.vx-tabs,.vx-seg{display:none}.vx-tabpanel{display:block!important}.vx-tabpanel+.vx-tabpanel{break-before:page}}
+  .vx-table th.grp{text-align:center;color:var(--vx-fg);border-bottom:2px solid var(--vx-red)}
+  .vx-table thead th{vertical-align:bottom}
+  .vx-table tr.mes{cursor:pointer}.vx-table tr.mes td{font-weight:600}
+  .vx-exp{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+  .vx-exp::before{content:"";display:inline-block;width:6px;height:6px;border:solid var(--vx-pink);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 10px 2px 1px}
+  .vx-exp[aria-expanded=true]::before{transform:rotate(45deg)}
+  .vx-table tr.canal td{font-weight:700;color:#fff;background:rgba(227,20,47,.10)}
+  .vx-table tr.canal i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+  .vx-table tr.camp td{color:var(--vx-muted)}.vx-table tr.camp td.num{color:var(--vx-fg)}
+  .vx-table tr.camp td:first-child{padding-left:26px;white-space:normal;min-width:150px;overflow-wrap:anywhere}
+  :focus-visible{outline:2px solid var(--vx-pink);outline-offset:2px}
+  .vx-table tr.nome,.vx-rsn,.cel{display:none}
+  @media (max-width:560px){.vx-table{font-size:12px}.vx-table th,.vx-table td{padding:8px 4px}.vx-table thead th{font-size:10px;letter-spacing:0;white-space:normal}.vx-table .rs{display:none}.vx-table .cel{display:inline}.vx-rsn{display:block}
+    .vx-table tr.nome{display:table-row}.vx-table tr.nome td{white-space:normal;overflow-wrap:anywhere;color:var(--vx-muted);border-bottom:0;padding-bottom:0}.vx-table tr.camp td:first-child{font-size:0;min-width:0;padding:0}.vx-exp::before{margin-right:7px}.vx-table th,.vx-table td{padding:8px 3px}#campanhas .vx-table thead th{font-size:9.5px}.vx-table tr.canal i{width:8px;height:8px;margin-right:5px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="vx"><div class="vx-wrap">
+  <header>
+    <p class="vx-eyebrow">Estímulo e V4 · 2026</p>
+    <h1 class="vx-title">Custo de Aquisição</h1>
+    <p class="vx-lede" id="lede"></p>
+  </header>
+  <div class="vx-tabs" role="tablist" aria-label="Período"></div>
+  <div id="paineis"></div>
+  <p class="vx-foot">Fonte: planilha Custo de Aquisição, abas Visão Geral e CAC Mensal, versão de 18/12/2026. * Dezembro de 2026 parcial.</p>
+</div></div>
+<script>
+// ---- Dados (fonte: planilha Custo de Aquisição) ----
+// [ano, mês, mídia, investimento total, pré-aprovado]
+const DADOS = [[2023, 5, 1965.11, 1965.11, 385771.0], [2023, 6, 2511.43, 2511.43, 0], [2023, 7, 3162.56, 3162.56, 98597.0], [2023, 8, 2623.94, 2623.94, 31440.0], [2023, 9, 3395.56, 3395.56, 105000.0], [2023, 10, 3596.26, 3596.26, 27200.0], [2023, 11, 5289.08, 5289.08, 767238.0], [2023, 12, 4521.8, 4521.8, 576467.0], [2024, 1, 5529.0, 5529, 425000.0], [2024, 2, 8047.89, 8047.89, 1031208.0], [2024, 3, 4923.31, 4923.31, 1670552.0], [2024, 4, 7635.03, 7635.03, 716810.0], [2024, 5, 7923.14, 7923.14, 844627.0], [2024, 6, 3779.39, 3779.39, 694527.0], [2024, 7, 2740.23, 2740.23, 663700.0], [2024, 8, 5430.87, 5430.87, 1055004.0], [2024, 9, 6275.72, 6275.72, 1541327.0], [2024, 10, 7359.93, 10388.93, 1525031.0], [2024, 11, 8500.77, 11529.77, 884408.0], [2024, 12, 9019.23, 12048.23, 630678.0], [2025, 1, 14972.08, 18001.08, 2040436.0], [2025, 2, 16076.77, 19105.77, 1326089.0], [2025, 3, 15114.72, 18143.72, 2864741.0], [2025, 4, 14503.1, 17532.1, 2521042.0], [2025, 5, 14703.68, 17732.68, 3515048.0], [2025, 6, 18507.57, 21536.57, 12524338.0], [2025, 7, 17064.18, 20093.18, 6345334.0], [2025, 8, 16782.6, 19811.6, 6368081.0], [2025, 9, 14991.86, 18020.86, 3745095.0], [2025, 10, 24893.37, 29872.04, 4853367.0], [2025, 11, 23355.82, 28026.82, 6440368.0], [2025, 12, 18018.01, 21621.61, 8336809.0], [2026, 1, 6503.93, 9532.93, 6282114.0], [2026, 2, 3431.0, 6460, 778448.0], [2026, 3, 4533.38, 7562.38, 208874.0], [2026, 4, 4488.23, 7517.23, 1188549.0], [2026, 5, 5359.67, 8388.67, 994452.0], [2026, 6, 9860.67, 12889.67, 1295045.0], [2026, 7, 9457.07, 12486.07, 1449589.0], [2026, 8, 9961.44, 12990.44, 1620700.0], [2026, 9, 18535.85, 21564.85, 5764473.0], [2026, 10, 27836.71, 30865.71, 6879553.0], [2026, 11, 25249.06, 28278.06, 9988794.0], [2026, 12, 2654.78, 5683.78, 2176257.0]];
+// [mês, canal (m = Meta, g = Google), campanha, investimento, pré-aprovado]
+const CAMP = [[1, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 2441.68, 1551900.0], [1, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 296.85, 176000.0], [1, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 482.26, 774618.0], [1, "m", "[V4][CADASTROS][LEADS FRIOS][TOP ESTADOS]", 966.31, 903247.0], [1, "g", "Search - Emprestimo e Credito [Exata] [BR]", 355.66, 138428.0], [1, "g", "Search - Institucional [Exata] [BR]", 885.32, 1613597.0], [1, "g", "[PMAX] [BNDES] [BR]", 588.95, 298433.0], [1, "g", "[PMAX] [PRONAMPE] [BR]", 486.89, 825900.0], [2, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 1309.07, 389093.0], [2, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 62.67, 0.0], [2, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 587.26, 15000.0], [2, "m", "[V4][CADASTROS][LEADS FRIOS][TOP ESTADOS]", 307.14, 107255.0], [2, "g", "Search - Emprestimo e Credito [Exata] [BR]", 123.79, 0.0], [2, "g", "Search - Institucional [Exata] [BR]", 479.97, 227900.0], [2, "g", "[PMAX] [BNDES] [BR]", 201.34, 0.0], [2, "g", "[PMAX] [PRONAMPE] [BR]", 359.76, 39200.0], [3, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 1199.46, 0.0], [3, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 1096.16, 105000.0], [3, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 626.68, 0.0], [3, "g", "Search - Institucional [Exata] [BR]", 1226.1, 58000.0], [3, "g", "[PMAX] [BNDES] [BR]", 320.95, 45874.0], [3, "g", "[PMAX] [PRONAMPE] [BR]", 64.03, 0.0], [4, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 1187.3, 40000.0], [4, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 907.36, 88000.0], [4, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 621.05, 312299.0], [4, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 19.51, 0.0], [4, "g", "Search - Institucional [Exata] [BR]", 1057.39, 380250.0], [4, "g", "[PMAX] [BNDES] [BR]", 695.62, 368000.0], [5, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 465.99, 20000.0], [5, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 572.05, 30000.0], [5, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 617.76, 195000.0], [5, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 1121.64, 303923.0], [5, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 388.09, 201900.0], [5, "g", "Search - Institucional [Exata] [BR]", 1133.93, 85229.0], [5, "g", "[PMAX] [BNDES] [BR]", 1060.21, 158400.0], [6, "m", "[V4][CADASTROS][LEADS FRIOS-CNPJS ANTIGOS][BR]", 318.05, 10000.0], [6, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 460.31, 40000.0], [6, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 716.6, 414592.0], [6, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 934.31, 100000.0], [6, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 1034.29, 135000.0], [6, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 964.01, 262537.0], [6, "g", "Search - Institucional [Exata] [BR]", 1199.99, 90000.0], [6, "g", "[PMAX] [BNDES] [BR]", 1440.78, 162916.0], [6, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1333.27, 80000.0], [6, "g", "[V4] [SEARCH] [CREDITO QUALIFICADO]", 1451.08, 0.0], [7, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 384.42, 0.0], [7, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 963.32, 201764.0], [7, "m", "[V4] [CADASTROS] [LEADS FRIOS] [ZM MG]", 658.85, 10000.0], [7, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 735.83, 80004.0], [7, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 1400.95, 377734.0], [7, "g", "Search - Institucional [Exata] [BR]", 1254.76, 385866.0], [7, "g", "[PMAX] [BNDES] [BR]", 1228.81, 171821.0], [7, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1993.11, 222400.0], [7, "g", "[V4] [SEARCH] [CREDITO QUALIFICADO]", 698.37, 0.0], [8, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 445.51, 48000.0], [8, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 1217.41, 203400.0], [8, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 1066.4, 229800.0], [8, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 1432.88, 475000.0], [8, "g", "Search - Institucional [Exata] [BR]", 1255.7, 330000.0], [8, "g", "[PMAX] [BNDES] [BR]", 1257.09, 68000.0], [8, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 2554.44, 266500.0], [9, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 309.39, 0.0], [9, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3097.19, 1035607.0], [9, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 3135.59, 988728.0], [9, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 3477.76, 1224306.0], [9, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 1127.48, 970096.0], [9, "g", "Search - Institucional [Exata] [BR]", 2176.96, 637553.0], [9, "g", "[PMAX] [BNDES] [BR]", 1478.81, 370234.0], [9, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 2623.06, 369300.0], [9, "g", "[V4] [PMAX] [RS]", 938.55, 168648.0], [10, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 683.92, 0.0], [10, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3441.79, 390541.0], [10, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 4405.44, 198200.0], [10, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 5583.83, 1463545.0], [10, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 4529.33, 3050244.0], [10, "g", "Search - Institucional [Exata] [BR]", 2867.33, 1045877.0], [10, "g", "[PMAX] [BNDES] [BR]", 1678.02, 182000.0], [10, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 3080.33, 296768.0], [10, "g", "[V4] [PMAX] [RS]", 1566.72, 252378.0], [11, "m", "[V4][CADASTROS][LEADS QUENTES][BR]", 289.94, 0.0], [11, "m", "[V4][CADASTROS][LEADS QUENTES][RS]", 3049.86, 350400.0], [11, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 2285.2, 206500.0], [11, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 4509.56, 1466992.0], [11, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 7790.46, 5741446.0], [11, "m", "[V4] [CADASTROS] [TUPANCIRETÃ]", 190.54, 268000.0], [11, "g", "Search - Institucional [Exata] [BR]", 2796.54, 829114.0], [11, "g", "[PMAX] [BNDES] [BR]", 809.43, 101000.0], [11, "g", "[V4] [PMAX] [CREDITO QUALIFICADO] [BR]", 1708.84, 336229.0], [11, "g", "[V4] [PMAX] [RS]", 1818.69, 689114.0], [12, "m", "[V4] [CADASTROS] [LEADS FRIOS] [RS]", 63.94, 0.0], [12, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [BR]", 38.82, 30000.0], [12, "m", "[V4] [LEADS FRIOS] [CREDITO QUALIFICADO] [RS]", 812.55, 1106100.0], [12, "m", "[V4] [CADASTROS] [TUPANCIRETÃ]", 878.93, 339000.0], [12, "g", "Search - Institucional [Exata] [BR]", 240.89, 358357.0], [12, "g", "[V4] [PMAX] [RS]", 270.64, 270600.0]];
+const ML = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const nf = d => new Intl.NumberFormat("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const BRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}), INT = nf(0), DEC1 = nf(1), DEC2 = nf(2);
+const R0 = v => "R$\u00a0"+INT.format(v), PCT = v => v==null ? "–" : DEC2.format(v*100)+"%";
+const short = v => Math.abs(v)>=1e6 ? DEC1.format(v/1e6)+" mi" : Math.abs(v)>=1000 ? DEC1.format(v/1000)+" mil" : INT.format(v);
+const esc = t => t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const F = {p:R0, t:v=>BRL.format(v), md:v=>BRL.format(v), c:PCT};
+const S = {p:short, t:short, md:short, c:PCT};
+const soma = (a,k) => d3.sum(a, r => r[k]);
+
+// ---- Cálculos ----
+const agg = a => { const o={p:soma(a,"p"), t:soma(a,"t"), md:soma(a,"md")}; o.ag=o.t-o.md; o.c=o.p?o.t/o.p:null; return o; };
+const MENSAL = DADOS.map(([ano,m,md,t,p]) => ({ano, m, md, t, p, ag:t-md, c:p?t/p:null, parcial:ano===2026&&m===12,
+  k:ML[m-1].slice(0,3), nome:ML[m-1]+(ano===2026&&m===12?" (até 18/12)":"")+" de "+ano, curto:ML[m-1]}));
+const ANOS = [2026,2025,2024,2023], doAno = a => MENSAL.filter(r => r.ano===a);
+const HIST = [...ANOS].reverse().map(a => ({...agg(doAno(a)), k:String(a), nome:a===2023?"2023 (maio a dezembro)":a===2026?"2026 (até 18/12)":String(a), curto:String(a), parcial:a===2026}));
+const C = CAMP.map(([m,ch,n,t,p]) => ({m,ch,n,t,p}));
+const ag2 = a => { const t=soma(a,"t"), p=soma(a,"p"); return {t,p,c:p?t/p:null}; };
+const CMES = ML.map((nome,i) => { const a=C.filter(x=>x.m===i+1);
+  return {...ag2(a), lista:a, me:ag2(a.filter(x=>x.ch==="m")), go:ag2(a.filter(x=>x.ch==="g")), parcial:i===11, k:nome.slice(0,3), nome:nome+(i===11?" (até 18/12)":"")+" de 2026", curto:nome}; });
+const CANAIS = [["m","Meta Ads","var(--vx-red)","me"],["g","Google Ads","var(--vx-pink)","go"]];
+
+// ---- Abas ----
+const ABAS = [["2026","2026"],["campanhas","Campanhas 2026"],["2025","2025"],["2024","2024"],["2023","2023"],["historico","Histórico"]];
+const dados = id => id==="campanhas" ? CMES : id==="historico" ? HIST : doAno(+id);
+const resumo = id => id==="campanhas" ? ag2(C) : id==="historico" ? agg(MENSAL) : agg(doAno(+id));
+const metric = {}; ABAS.forEach(a => metric[a[0]]="p");
+const NOMES = {p:"Pré-aprovado", t:"Investimento total", md:"Investimento em mídia", c:"CAC"};
+const NOMESC = {p:"Pré-Aprovado", t:"Investimento", c:"CAC"};
+const nomes = id => id==="campanhas" ? NOMESC : NOMES;
+
+// ---- Textos e cards ----
+const LEDE = {};
+ABAS.forEach(([id]) => { const a=resumo(id);
+  const per = id==="campanhas"||id==="2026" ? "De janeiro a 18 de dezembro de 2026" : id==="historico" ? "De maio de 2023 a 18 de dezembro de 2026" : (id==="2023"?"De maio":"De janeiro")+" a dezembro de "+id;
+  LEDE[id] = id==="campanhas" ? `${per}, as campanhas de cadastro trouxeram <b>${R0(a.p)}</b> em pré-aprovados com <b>${BRL.format(a.t)}</b> em mídia. O CAC ficou em <b>${PCT(a.c)}</b>.`
+    : `${per}, foram <b>${R0(a.p)}</b> pré-aprovados com <b>${BRL.format(a.t)}</b> investidos, sendo <b>${BRL.format(a.md)}</b> em mídia. O CAC ficou em <b>${PCT(a.c)}</b>.`; });
+const card = (l,v,s) => `<div class="vx-card vx-kpi"><p class="vx-label">${l}</p><span class="vx-big">${v}</span><p class="vx-sub">${s}</p></div>`;
+function cards(id){
+  const a=resumo(id), r=dados(id);
+  if (id==="campanhas"){ const me=ag2(C.filter(x=>x.ch==="m")), go=ag2(C.filter(x=>x.ch==="g")), two=(k,f)=>`Meta Ads <b>${f(me[k])}</b><br>Google Ads <b>${f(go[k])}</b>`;
+    return card("Pré-Aprovado",R0(a.p),two("p",R0))+card("Investimento em mídia",BRL.format(a.t),two("t",F.t))+card("CAC das campanhas",PCT(a.c),two("c",PCT)); }
+  const hist=id==="historico", n=hist?MENSAL.length:r.length, w=hist?"ano":"mês", sf=id==="2026"?", jan–dez*":"";
+  const top=d3.greatest(r,x=>x.p), low=d3.least(r.filter(x=>x.c!=null),x=>x.c);
+  const b=(id==="2026"||id==="2025") ? agg(doAno(+id-1)) : null;
+  const cmp=k=>{ if(!b) return ""; const x=a[k]/b[k]-1; return `<br>${x<0?"▼":"▲"} <b>${DEC1.format(Math.abs(x)*100)}%</b> ante jan–dez de ${+id-1} (${F[k](b[k])})`; };
+  return card("Valor pré-aprovado"+sf,R0(a.p),`maior ${w}: <b>${top.curto}</b> (${R0(top.p)})`+cmp("p"))
+    +card("Investimento total"+sf,BRL.format(a.t),`média de <b>${BRL.format(a.t/n)}</b> por mês`+cmp("t"))
+    +card("Investimento em mídia"+sf,BRL.format(a.md),`<b>${DEC1.format(a.md/a.t*100)}%</b> do total, média de <b>${BRL.format(a.md/n)}</b> por mês`+cmp("md"))
+    +card("CAC pré-aprovado"+sf,PCT(a.c),`menor ${w}: <b>${low.curto}</b> (${PCT(low.c)})`+cmp("c"));
+}
+
+// ---- Tabelas ----
+const par2 = (d,c) => `<span class="rs">${d}</span><span class="cel">${c}</span>`, T0 = v => par2(R0(v),INT.format(v)), T2 = v => par2(BRL.format(v),INT.format(v));
+const RSN = `<p class="vx-note vx-rsn">Investimento e pré-aprovado em R$, sem centavos.</p>`;
+const barra = p => p ? ` style="background-image:linear-gradient(90deg, rgba(227,20,47,.30) ${p}%, transparent ${p}%)"` : "";
+function tabela(id){
+  const r=dados(id), a=resumo(id), mx=d3.max(r,x=>x.p);
+  return `<table class="vx-table"><thead><tr><th rowspan="2">${id==="historico"?"Ano":"Mês"}</th><th class="num" rowspan="2">Pré-aprovado</th><th class="grp" colspan="2">Investimento</th><th class="num" rowspan="2">CAC</th></tr><tr><th class="num">Total</th><th class="num">Mídia</th></tr></thead><tbody>`
+    + r.map(x=>`<tr${x.parcial?' class="is-partial"':""}><td>${x.k}${x.parcial?"*":""}</td><td class="num"${barra(Math.round(x.p/mx*100))}>${T0(x.p)}</td><td class="num">${T2(x.t)}</td><td class="num">${T2(x.md)}</td><td class="num">${PCT(x.c)}</td></tr>`).join("")
+    + `</tbody><tfoot><tr><th scope="row">Total</th><td class="num">${T0(a.p)}</td><td class="num">${T2(a.t)}</td><td class="num">${T2(a.md)}</td><td class="num">${PCT(a.c)}</td></tr></tfoot></table>`;
+}
+const cels = x => `<td class="num">${T2(x.t)}</td><td class="num">${T0(x.p)}</td><td class="num">${PCT(x.c)}</td>`;
+const cab = n => `<thead><tr><th>${n}</th><th class="num">Investimento</th><th class="num">Pré-Aprovado</th><th class="num">CAC</th></tr></thead>`;
+const ordem = (a,b) => b.p-a.p || b.t-a.t;
+const linhas = lista => CANAIS.map(([ch,nome,cor]) => { const l=lista.filter(x=>x.ch===ch);
+  if (!l.length) return "";
+  const g=d3.groups(l,x=>x.n).map(([n,v])=>({n,...ag2(v)})).sort(ordem);
+  return `<tr class="canal"><td><i style="background:${cor}"></i>${nome}</td>${cels(ag2(l))}</tr>`+g.map(x=>`<tr class="nome"><td colspan="4">${esc(x.n)}</td></tr><tr class="camp"><td>${esc(x.n)}</td>${cels(x)}</tr>`).join(""); }).join("");
+const tabMes = () => `<table class="vx-table">${cab("Mês")}`+[...CMES].reverse().map((x,i)=>`<tbody><tr class="mes"><td><button type="button" class="vx-exp" aria-expanded="${i===0}">${x.k}${x.parcial?"*":""}</button></td>${cels(x)}</tr></tbody><tbody class="det"${i?" hidden":""}>${linhas(x.lista)}</tbody>`).join("")
+  +`<tfoot><tr><th scope="row">Total</th>${cels(ag2(C))}</tr></tfoot></table>`;
+
+// ---- Montagem dos painéis ----
+const CALC = id => `<details class="vx-def"><summary>Como os números foram calculados</summary><ul>`+(id==="campanhas" ? `
+  <li>Pré-Aprovado = valor pré-aprovado gerado pela campanha, em R$.</li>
+  <li>CAC = investimento da campanha ÷ Pré-Aprovado. Um traço indica que não houve valor pré-aprovado.</li>
+  <li>O investimento aqui é só mídia, sem o custo de agência. Por isso, o CAC desta aba é menor que o das abas por ano.</li>
+  <li>Entram as campanhas de cadastro marcadas em verde em cada mês. Ficam de fora Capacitação GPT, Engajamento Instagram e os meses sem marcação verde.</li>
+  <li>Alguns valores aparecem repetidos na planilha em mais de uma linha ou mês, sem entrar nos totais mensais dela. Essas repetições não foram somadas.</li>` : `
+  <li>Investimento em mídia = Google Ads + Meta Ads + Bing Ads.</li>
+  <li>Investimento total = mídia + agência. A planilha só registra custo de agência a partir de outubro de 2024; antes disso, total e mídia são iguais.</li>
+  <li>CAC pré-aprovado = investimento total ÷ valor pré-aprovado. Um CAC de 0,40% significa R$ 0,40 investidos para cada R$ 100 pré-aprovados.</li>
+  <li>Nos períodos somados, o CAC é a soma do investimento dividida pela soma do valor pré-aprovado, e não a média dos meses.</li>
+  <li>Junho de 2023 não teve valor pré-aprovado, por isso aparece sem CAC. O investimento do mês entra no CAC do ano.</li>`)+`</ul></details>`;
+const LEG = (a,b) => `<ul class="vx-legend"><li><i style="background:var(--vx-red)"></i>${a}</li><li><i style="background:var(--vx-pink)"></i>${b}</li></ul>`;
+document.querySelector(".vx-tabs").innerHTML = ABAS.map(([id,n]) => `<button type="button" role="tab" class="vx-tab" data-tab="${id}" id="tab-${id}" aria-controls="${id}">${n}</button>`).join("");
+document.getElementById("paineis").innerHTML = ABAS.map(([id]) => {
+  const camp=id==="campanhas", hist=id==="historico";
+  const graf = `<div class="vx-card vx-panel"><div class="vx-head"><div><h2 class="vx-h">${hist?"Evolução anual":"Evolução mensal — "+(camp?"campanhas":id)}</h2><p class="vx-hsub">Passe o mouse ou toque num ${hist?"ano":"mês"} para ver o detalhe.</p></div>
+    <div class="vx-seg" data-seg="${id}">${Object.entries(nomes(id)).map(([k,l])=>`<button type="button" data-metric="${k}">${l}</button>`).join("")}</div></div>
+    <div data-leg="${id}"></div><div class="vx-chart" data-seg="${id}"></div><p class="vx-note" data-note="${id}"></p></div>`;
+  const rosca = (k,l) => `<div><p class="vx-label">${l}</p><div class="vx-donut" data-k="${k}"></div><ul class="vx-leg">${CANAIS.map(([ch,n,cor])=>`<li><span><i style="background:${cor}"></i>${n}</span><b>${DEC1.format(soma(C.filter(x=>x.ch===ch),k)/soma(C,k)*100)}%</b></li>`).join("")}</ul></div>`;
+  return `<section class="vx-tabpanel" id="${id}" role="tabpanel" aria-labelledby="tab-${id}" hidden><div class="vx-kpis">${cards(id)}</div>`
+   +(camp ? `<div class="vx-split">${graf}<div class="vx-card vx-panel"><h2 class="vx-h">Participação</h2><p class="vx-hsub">Meta Ads × Google Ads no acumulado do ano</p><div class="vx-donuts">${rosca("p","Pré-Aprovado")}${rosca("t","Investimento")}</div></div></div>
+     <div class="vx-card vx-panel"><h2 class="vx-h">Mês a mês — por campanha</h2><p class="vx-hsub" style="margin-bottom:10px">Toque num mês para abrir ou fechar as campanhas.</p><div class="vx-tablewrap" id="tmes">${tabMes()}</div>${RSN}</div>
+     <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Acumulado de 2026 — por campanha</h2><div class="vx-tablewrap"><table class="vx-table">${cab("Campanha")}<tbody>${linhas(C)}</tbody><tfoot><tr><th scope="row">Total</th>${cels(ag2(C))}</tr></tfoot></table></div>${RSN}${CALC(id)}</div>`
+    : graf+`<div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">${hist?"Ano a ano":"Mês a mês — "+id}</h2><div class="vx-tablewrap">${tabela(id)}</div>${RSN}${CALC(id)}</div>`)+`</section>`;
+}).join("");
+document.getElementById("tmes").addEventListener("click", e => { const tr=e.target.closest("tr.mes"); if(!tr) return;
+  const d=tr.parentNode.nextElementSibling; d.hidden=!d.hidden; tr.querySelector("button").setAttribute("aria-expanded",!d.hidden); });
+document.querySelectorAll(".vx-seg").forEach(g => g.addEventListener("click", e => { const b=e.target.closest("button"); if(b){ metric[g.dataset.seg]=b.dataset.metric; drawCharts(); } }));
+
+// ---- Tooltip ----
+function tipRow(t,label,value,color){
+  const r=document.createElement("div"); r.className="vx-tip-row"; const a=document.createElement("span");
+  if (color){ const i=document.createElement("i"); i.style.background=color; a.appendChild(i); }
+  a.appendChild(document.createTextNode(label)); const b=document.createElement("b"); b.textContent=value; r.append(a,b); t.appendChild(r);
+}
+
+// ---- Gráfico de barras ----
+function drawChart(el){
+  const id=el.dataset.seg, m0=metric[id], rows=dados(id), tot=resumo(id), camp=id==="campanhas", hist=id==="historico";
+  document.querySelectorAll(`.vx-seg[data-seg="${id}"] button`).forEach(b => { const on=b.dataset.metric===m0; b.classList.toggle("is-on",on); b.setAttribute("aria-pressed",on); });
+  const stacked = camp ? m0!=="c" : m0==="t" && rows.some(r=>r.ag>.005);
+  const partes = camp ? [r=>r.me[m0], r=>r.go[m0]] : [r=>r.md, r=>r.ag];
+  document.querySelector(`[data-leg="${id}"]`).innerHTML = stacked ? (camp?LEG("Meta Ads","Google Ads"):LEG("Mídia","Agência")) : "";
+  const ref = m0==="c" ? tot.c : d3.mean(rows,r=>r[m0]);
+  document.querySelector(`[data-note="${id}"]`).textContent = (rows.some(r=>r.parcial)?"* Dezembro parcial: 01 a 18/12/2026. ":"")
+    + (hist ? "2023 soma de maio a dezembro." : m0==="c" ? "Linha tracejada = CAC do período. Quanto menor, melhor." : "Linha tracejada = média mensal do período"+(rows.some(r=>r.parcial)?" (12 meses, com dezembro parcial).":"."));
+  const W=Math.max(280,el.clientWidth||600), narrow=W<560, H=narrow?270:camp&&innerWidth>880?482:340;
+  const fShort = m0==="c" ? v=>DEC2.format(v*100)+"%" : v=>"R$\u00a0"+short(v);
+  const m={top:narrow?14:28,right:14,bottom:30,left:40};
+  const svg=d3.create("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label",`${nomes(id)[m0]} por ${hist?"ano":"mês"}, ${camp?"campanhas de 2026":hist?"2023 a 2026":id}`);
+  const tip=document.createElement("div"); tip.className="vx-tip"; el.replaceChildren(svg.node(),tip);
+  const y=d3.scaleLinear().domain([0,d3.max(rows,r=>r[m0]||0)*1.12]).nice().range([H-m.bottom,m.top]);
+  const nt=narrow?4:5;
+  const grid=svg.append("g").attr("class","vx-gridl");
+  const gy=svg.append("g").attr("class","vx-axis").call(d3.axisLeft(y).ticks(nt).tickFormat(fShort).tickSize(0)); gy.select(".domain").remove();
+  let mw=0; gy.selectAll("text").each(function(){ mw=Math.max(mw,this.getComputedTextLength()); });
+  m.left=Math.ceil(mw)+16; gy.attr("transform",`translate(${m.left-8},0)`);
+  grid.selectAll("line").data(y.ticks(nt)).join("line").attr("x1",m.left).attr("x2",W-m.right).attr("y1",t=>y(t)).attr("y2",t=>y(t));
+  const x=d3.scaleBand().domain(rows.map(r=>r.k)).range([m.left,W-m.right]).padding(narrow?0.2:hist?0.45:0.3);
+  const off=(x.step()-x.bandwidth())/2, cx=r=>x(r.k)+x.bandwidth()/2, par=new Set(rows.filter(r=>r.parcial).map(r=>r.k));
+  const hl=svg.append("rect").attr("class","vx-hl").attr("y",m.top-8).attr("height",H-m.bottom-m.top+8).attr("width",x.step()).attr("rx",4).style("opacity",0);
+  const gx=svg.append("g").attr("class","vx-axis").attr("transform",`translate(0,${H-m.bottom})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(10).tickFormat(t=>(narrow&&x.step()<25?t[0]:t)+(par.has(t)?"*":"")));
+  gx.select(".domain").attr("class","vx-base");
+  const gid="vxg-"+id, lg=svg.append("defs").append("linearGradient").attr("id",gid).attr("x1",0).attr("x2",0).attr("y1",0).attr("y2",1);
+  lg.append("stop").attr("offset","0%").attr("stop-color","#ff3b5c"); lg.append("stop").attr("offset","100%").attr("stop-color","#7a0a1a");
+  const op=r=>r.parcial&&!hist?0.6:1, g=svg.append("g").attr("class","vx-bars");
+  if (stacked){
+    partes.forEach((f,i) => g.append("g").style("fill",["var(--vx-red)","var(--vx-pink)"][i]).selectAll("rect").data(rows).join("rect")
+      .attr("x",r=>x(r.k)).attr("width",x.bandwidth()).attr("y",r=>y(i?partes[0](r)+f(r):f(r))).attr("height",r=>Math.max(0,y(0)-y(f(r)))).style("opacity",op));
+  } else {
+    g.selectAll("rect").data(rows).join("rect").attr("x",r=>x(r.k)).attr("width",x.bandwidth()).attr("y",r=>y(r[m0]||0)).attr("height",r=>Math.max(0,y(0)-y(r[m0]||0)))
+      .attr("rx",3).style("fill",`url(#${gid})`).style("opacity",op);
+  }
+  let ab=null;
+  if (!hist){
+    svg.append("line").attr("class","vx-avg").attr("x1",m.left).attr("x2",W-m.right).attr("y1",y(ref)).attr("y2",y(ref));
+    const al=svg.append("text").attr("class","vx-avgl").attr("x",m.left+4).attr("y",y(ref)-6).text(m0==="c"?"período "+PCT(ref):"média "+fShort(ref));
+    ab=al.node().getBBox();
+  }
+  if (!narrow||hist){
+    const vl=svg.append("g").selectAll("text").data(rows).join("text").attr("class","vx-vlab").attr("x",cx).attr("y",r=>y(r[m0]||0)-6).attr("text-anchor","middle").text(r=>S[m0](r[m0]));
+    let mwl=0; vl.each(function(){ mwl=Math.max(mwl,this.getComputedTextLength()); });
+    if (mwl>x.step()-4) vl.remove();
+    else if (ab) vl.each(function(){ const b=this.getBBox(); if (b.x<ab.x+ab.width+2&&b.x+b.width>ab.x-2&&b.y<ab.y+ab.height+2&&b.y+b.height>ab.y-2) this.remove(); });
+  }
+  const show=(ev,r) => {
+    tip.replaceChildren(); const h=document.createElement("div"); h.className="vx-tip-h"; h.textContent=r.nome; tip.appendChild(h);
+    if (camp){
+      CANAIS.forEach(([,n,cor,k])=>tipRow(tip,"Pré-Aprovado "+n.split(" ")[0],R0(r[k].p),cor)); tipRow(tip,"Pré-Aprovado total",R0(r.p));
+      CANAIS.forEach(([,n,cor,k])=>tipRow(tip,"Investimento "+n.split(" ")[0],BRL.format(r[k].t),cor)); tipRow(tip,"Investimento total",BRL.format(r.t));
+      tipRow(tip,"CAC Meta / Google",PCT(r.me.c)+" / "+PCT(r.go.c)); tipRow(tip,"CAC total",PCT(r.c));
+    } else {
+      tipRow(tip,"Valor pré-aprovado",R0(r.p)); tipRow(tip,"Investimento em mídia",BRL.format(r.md),"var(--vx-red)");
+      if (r.ag>.005) tipRow(tip,"Agência",BRL.format(r.ag),"var(--vx-pink)");
+      tipRow(tip,"Investimento total",BRL.format(r.t)); tipRow(tip,"CAC pré-aprovado",PCT(r.c));
+    }
+    tip.style.opacity=1; const tw=tip.offsetWidth, c=cx(r); let left=c+x.bandwidth()/2+10;
+    if (left+tw>W) left=c-x.bandwidth()/2-10-tw;
+    tip.style.left=Math.max(4,Math.min(left,W-tw-4))+"px"; tip.style.top=m.top+"px"; hl.attr("x",x(r.k)-off).style("opacity",1);
+  };
+  const hide=()=>{ tip.style.opacity=0; hl.style("opacity",0); }; el._hide=hide;
+  svg.append("g").selectAll("rect").data(rows).join("rect").attr("x",r=>x(r.k)-off).attr("width",x.step()).attr("y",m.top-8).attr("height",H-m.bottom-m.top+8)
+    .style("fill","transparent").style("cursor","pointer").on("pointerenter",show).on("pointermove",show).on("click",show)
+    .on("pointerleave",ev=>{ if (ev.pointerType!=="touch") hide(); });
+}
+document.addEventListener("pointerdown", e => document.querySelectorAll(".vx-chart").forEach(c => { if(!c.contains(e.target)&&c._hide) c._hide(); }));
+
+// ---- Roscas ----
+function drawDonut(el){
+  const k=el.dataset.k, tot=soma(C,k), parts=CANAIS.map(([ch,n,cor])=>({n,cor,v:soma(C.filter(x=>x.ch===ch),k)}));
+  const S0=Math.max(130,Math.min(el.clientWidth||180,180)), R=S0/2, f=F[k], nome=NOMESC[k];
+  const svg=d3.create("svg").attr("viewBox",[-R,-R,S0,S0].join(" ")).attr("width",S0).attr("height",S0).attr("role","img").attr("aria-label",`Participação de Meta Ads e Google Ads: ${nome}`);
+  const tip=document.createElement("div"); tip.className="vx-tip"; el.replaceChildren(svg.node(),tip);
+  const arc=d3.arc().innerRadius(R*0.68).outerRadius(R-3).cornerRadius(3).padAngle(0.02);
+  const mv=(ev,a) => { tip.replaceChildren(); const h=document.createElement("div"); h.className="vx-tip-h"; h.textContent=a.data.n; tip.appendChild(h);
+    tipRow(tip,nome,f(a.data.v),a.data.cor); tipRow(tip,"Participação",DEC1.format(a.data.v/tot*100)+"%"); tip.style.opacity=1;
+    const b=el.getBoundingClientRect(), tw=tip.offsetWidth; tip.style.left=Math.max(0,Math.min(ev.clientX-b.left+12,el.clientWidth-tw))+"px"; tip.style.top=(ev.clientY-b.top+12)+"px"; };
+  svg.append("g").selectAll("path").data(d3.pie().sort(null).value(r=>r.v)(parts)).join("path").attr("d",arc)
+    .style("fill",a=>a.data.cor).style("filter","drop-shadow(0 0 6px rgba(227,20,47,.45))").style("cursor","pointer")
+    .on("pointerenter",mv).on("pointermove",mv).on("pointerleave",()=>{ tip.style.opacity=0; });
+  svg.append("text").attr("class","vx-dc-v").attr("text-anchor","middle").attr("dy","0.15em").text("R$ "+short(tot));
+  svg.append("text").attr("class","vx-dc-l").attr("text-anchor","middle").attr("dy","1.7em").text(nome).style("letter-spacing",".04em");
+}
+function drawCharts(){
+  document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-chart").forEach(drawChart);
+  document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-donut").forEach(drawDonut);
+}
+
+// ---- Navegação ----
+const tabs=[...document.querySelectorAll(".vx-tab")], panels=[...document.querySelectorAll(".vx-tabpanel")];
+function showTab(id,push){
+  panels.forEach(p => p.hidden=p.id!==id);
+  tabs.forEach(t => { const on=t.dataset.tab===id; t.classList.toggle("is-on",on); t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; });
+  document.getElementById("lede").innerHTML=LEDE[id];
+  if (push) try { history.replaceState(null,"","#"+id); } catch(e) {}
+  drawCharts();
+}
+tabs.forEach((t,i) => { t.addEventListener("click",()=>showTab(t.dataset.tab,true));
+  t.addEventListener("keydown",e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){ const n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); showTab(n.dataset.tab,true); } }); });
+const doHash=()=>{ const h=location.hash.slice(1); return panels.some(p=>p.id===h)?h:"2026"; };
+showTab(doHash(),false);
+addEventListener("hashchange",()=>showTab(doHash(),false));
+let rt; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(drawCharts,120); });
+document.fonts?.ready.then(drawCharts);
+addEventListener("beforeprint",()=>{ panels.forEach(p=>p.hidden=false); drawCharts(); });
+addEventListener("afterprint",()=>showTab(doHash(),false));
+</script>
+</body>
+</html>
